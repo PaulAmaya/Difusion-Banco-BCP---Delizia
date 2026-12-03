@@ -34,7 +34,16 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(AuthenticationServiceException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
-    public ErrorResponse sapUnavailable() {
+    public ErrorResponse sapUnavailable(AuthenticationServiceException exception) {
+        Throwable cause = exception;
+        for (int depth = 0; cause != null && depth < 32; depth++, cause = cause.getCause()) {
+            if (cause instanceof javax.net.ssl.SSLHandshakeException
+                || cause instanceof java.security.cert.CertificateException) {
+                return new ErrorResponse("SAP_TLS_ERROR",
+                    "No se pudo validar el certificado TLS de SAP. El administrador debe revisar la cadena y la CA de confianza del servidor.",
+                    LocalDateTime.now(), Map.of());
+            }
+        }
         return new ErrorResponse(
             "SAP_UNAVAILABLE",
             "No fue posible conectar con SAP. Intente nuevamente.",

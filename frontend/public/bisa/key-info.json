@@ -1,0 +1,7 @@
+{
+  "algorithm": "RSA",
+  "bits": 2048,
+  "signature": "RS256",
+  "fingerprint": "dc094b3dede14b719885f3be832f9ea08f4e44593d668ed214f973aafda614fa",
+  "generatedAt": "2026-10-29T13:59:58.480Z"
+}

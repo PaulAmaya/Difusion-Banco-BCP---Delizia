@@ -30,6 +30,8 @@ services:
       DB_PASSWORD: ${MYSQL_PASSWORD:?Complete MYSQL_PASSWORD}
       SAP_BASE_URL: ${SAP_BASE_URL:?Complete SAP_BASE_URL}
       SAP_COMPANY_DB: ${SAP_COMPANY_DB:?Complete SAP_COMPANY_DB}
+      SAP_CONNECT_TIMEOUT: ${SAP_CONNECT_TIMEOUT:-10s}
+      SAP_READ_TIMEOUT: ${SAP_READ_TIMEOUT:-30s}
       SAP_TLS_REJECT_UNAUTHORIZED: "true"
       SAP_TLS_EXPECTED_HOSTNAME: ${SAP_TLS_EXPECTED_HOSTNAME:-}
       SAP_TLS_TRUST_CERTIFICATE_PATH: ${SAP_TLS_TRUST_CERTIFICATE_PATH:-}
@@ -69,6 +71,10 @@ services:
       TZ: America/La_Paz
     volumes:
       - backend-logs:/app/logs
+      - type: bind
+        source: ${SAP_CERT_HOST_DIRECTORY:-./sap-certs}
+        target: /run/sap-certs
+        read_only: true
       - type: bind
         source: ${BCP_CERT_HOST_DIRECTORY:?Complete BCP_CERT_HOST_DIRECTORY}
         target: /run/bcp-certs

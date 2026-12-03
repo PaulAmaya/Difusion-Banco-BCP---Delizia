@@ -63,6 +63,7 @@ logs/
 certificates/
 certificados/
 production-certs/
+sap-certs/
 bank-auth-certs/*
 !bank-auth-certs/README.md
 

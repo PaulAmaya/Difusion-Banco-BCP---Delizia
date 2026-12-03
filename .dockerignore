@@ -16,6 +16,7 @@
 certificates
 certificados
 production-certs
+sap-certs
 secrets
 .secrets
 *.db

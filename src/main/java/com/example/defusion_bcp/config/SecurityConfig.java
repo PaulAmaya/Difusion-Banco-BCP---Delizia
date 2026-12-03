@@ -77,7 +77,15 @@ public class SecurityConfig {
         @Value("${app.security.allowed-origin}") String allowedOrigin
     ) {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of(allowedOrigin));
+        var origins = new java.util.ArrayList<>(List.of(allowedOrigin));
+        // Browsers treat these loopback names as distinct origins.
+        var originUri = java.net.URI.create(allowedOrigin);
+        if ("localhost".equals(originUri.getHost())) {
+            origins.add(allowedOrigin.replace("://localhost", "://127.0.0.1"));
+        } else if ("127.0.0.1".equals(originUri.getHost())) {
+            origins.add(allowedOrigin.replace("://127.0.0.1", "://localhost"));
+        }
+        configuration.setAllowedOrigins(origins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN", "X-Requested-With"));
         configuration.setAllowCredentials(true);

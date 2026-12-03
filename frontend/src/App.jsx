@@ -14,6 +14,7 @@ import BankSubmissionHistory from './BankSubmissionHistory.jsx'
 import StatementsPage from './StatementsPage.jsx'
 import StatementDetailPage from './StatementDetailPage.jsx'
 import BatchDetailsPage from './BatchDetailsPage.jsx'
+import BisaPage from './BisaPage.jsx'
 import deliziaLogo from './img/logo-negativo.png'
 import { portalRelease } from './portalRelease.js'
 
@@ -140,6 +141,7 @@ function PortalLayout({ user, onLogout }) {
     { to: '/pagos', label: 'Pagos múltiples', icon: WalletCards },
     { to: '/detalle-pagos', label: 'Detalle de pagos', icon: ClipboardList },
     { to: '/extractos', label: 'Extractos BCP', icon: FileText },
+    { to: '/banco-bisa', label: 'Banco BISA', icon: Landmark },
     { to: '/logs', label: 'Logs de Actividades', icon: FileClock },
     { to: '/configuracion', label: 'Configuración', icon: Settings },
   ]
@@ -173,6 +175,7 @@ function PortalLayout({ user, onLogout }) {
           <Route path="/extractos" element={<StatementsPage PageTitle={PageTitle} StatusBadge={StatusBadge} dateTime={dateTime} />} />
           <Route path="/extractos/:id" element={<StatementDetailPage PageTitle={PageTitle} StatusBadge={StatusBadge} dateTime={dateTime} />} />
           <Route path="/configuracion" element={<ConfigurationPage />} />
+          <Route path="/banco-bisa" element={<BisaPage PageTitle={PageTitle} />} />
           <Route path="/logs" element={<LogsPage />} />
           <Route path="*" element={<Navigate to="/pagos" replace />} />
         </Routes>

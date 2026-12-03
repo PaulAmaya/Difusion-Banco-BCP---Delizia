@@ -1,0 +1,39 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: defusion-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.PRODUCTION_DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, linux, defusion-production]
+    timeout-minutes: 30
+    steps:
+      - name: Update server checkout and deploy
+        shell: bash
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          cd /opt/defusion-bcp/app
+          test -z "$(git status --porcelain --untracked-files=no)" || {
+            echo 'Tracked server files have local changes. Reconcile them before deploying.' >&2
+            exit 1
+          }
+          test "$(git branch --show-current)" = main
+          git fetch --no-tags origin main
+          # Never roll back a newer deployment when an older queued push runs.
+          if git merge-base --is-ancestor "$DEPLOY_SHA" HEAD; then
+            test "$(git rev-parse HEAD)" = "$DEPLOY_SHA" || exit 0
+          fi
+          git merge --ff-only "$DEPLOY_SHA"
+          bash scripts/deploy-production.sh
